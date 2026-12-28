@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频首页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden}
+video{
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  display:block;
+}
+.tip{
+  position:fixed;
+  inset:0;
+  color:#fff;
+  font-size:22px;
+  text-align:center;
+  line-height:100vh;
+  background:rgba(0,0,0,0.3);
+  z-index:10;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="tip">点击画面开始播放</div>
+<video id="video" playsinline>
+  <source src="intro.mp4" type="video/mp4">
+</video>
+
+<script>
+const video = document.getElementById('video');
+const tip = document.querySelector('.tip');
+
+tip.onclick = () => {
+  video.play();
+  tip.style.display = 'none';
+}
+
+// 播放完毕之后执行，不需要跳转就删掉这一段
+video.onended = () => {
+  console.log("视频播放完成");
+  // 示例：播放完跳转，取消注释启用
+  // location.href = "https://xxx.com";
+}
+</script>
+</body>
+</html>
